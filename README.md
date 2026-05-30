@@ -1,58 +1,722 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Project Setup & Folder Structure Documentation
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Project Name
 
-## About Laravel
+**Krishna Nursing and Paramedical Institute Website Pages**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Project Purpose
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+This Laravel project is created to build three important website pages:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Privacy Policy Page
+2. Terms & Conditions Page
+3. Contact Us Page with enquiry form and consent checkbox
 
-## Learning Laravel
+The Contact Us form includes an RCS-safe communication consent checkbox for call, SMS, RCS, promotional, and informational messages.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# 1. Required Tools
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+To run this Laravel project on Windows, the following tools are required:
 
-## Agentic Development
+## 1. Laravel Herd
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Laravel Herd is used to run PHP and Laravel easily on Windows.
+
+It provides:
+
+* PHP
+* Composer
+* Local development environment
+* NGINX service
+
+## 2. Visual Studio Code
+
+VS Code is used to open and edit the Laravel project files.
+
+## 3. PHP
+
+PHP is required to run Laravel.
+
+Check PHP version:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php -v
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## 4. Composer
 
-## Contributing
+Composer is the PHP package manager. Laravel uses Composer to install required packages.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Check Composer version:
 
-## Code of Conduct
+```bash
+composer -V
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 5. Browser
 
-## Security Vulnerabilities
+Any browser like Chrome, Edge, or Firefox is required to open the local website.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+# 2. Project Setup Steps
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Step 1: Open Terminal
+
+Open VS Code terminal or Windows PowerShell.
+
+## Step 2: Go to Website Folder
+
+```bash
+cd "C:\Users\LENOVO\OneDrive\Desktop\Website"
+```
+
+## Step 3: Create Laravel Project
+
+```bash
+composer create-project laravel/laravel krishna-colleges
+```
+
+## Step 4: Go Inside Project Folder
+
+```bash
+cd krishna-colleges
+```
+
+## Step 5: Open Project in VS Code
+
+```bash
+code .
+```
+
+## Step 6: Run Laravel Project
+
+```bash
+php artisan serve
+```
+
+After running this command, Laravel will start on:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+# 3. Project URLs
+
+The project contains these pages:
+
+```text
+http://127.0.0.1:8000/privacy-policy
+```
+
+```text
+http://127.0.0.1:8000/terms-and-conditions
+```
+
+```text
+http://127.0.0.1:8000/contact-us
+```
+
+---
+
+# 4. Laravel Folder Structure
+
+Basic Laravel project structure:
+
+```text
+krishna-colleges/
+│
+├── app/
+├── bootstrap/
+├── config/
+├── database/
+├── public/
+├── resources/
+├── routes/
+├── storage/
+├── tests/
+├── vendor/
+│
+├── .env
+├── artisan
+├── composer.json
+├── package.json
+└── vite.config.js
+```
+
+---
+
+# 5. Important Folders Explanation
+
+## app/
+
+The `app` folder contains the main backend logic of the Laravel application.
+
+It includes:
+
+```text
+app/Http/Controllers/
+app/Models/
+```
+
+### Controllers
+
+Controllers handle backend logic.
+
+Example use:
+
+* Contact form submission
+* Database save
+* Email sending
+* API handling
+
+For static pages, controller is not compulsory.
+
+---
+
+## routes/
+
+The `routes` folder contains route files.
+
+Important file:
+
+```text
+routes/web.php
+```
+
+This file defines website URLs.
+
+Example:
+
+```php
+Route::view('/contact-us', 'pages.contact-us');
+```
+
+This means:
+
+```text
+/contact-us URL will open contact-us.blade.php page
+```
+
+---
+
+## resources/
+
+The `resources` folder contains frontend files.
+
+Important folder:
+
+```text
+resources/views/
+```
+
+All Laravel Blade files are stored here.
+
+For this project:
+
+```text
+resources/views/layouts/app.blade.php
+resources/views/pages/privacy-policy.blade.php
+resources/views/pages/terms-and-conditions.blade.php
+resources/views/pages/contact-us.blade.php
+```
+
+---
+
+## public/
+
+The `public` folder is directly accessible by the browser.
+
+It is used for:
+
+* Images
+* CSS files
+* JavaScript files
+* Logo
+* Favicon
+
+Example logo path:
+
+```text
+public/images/logo.png
+```
+
+Use in Blade file:
+
+```blade
+<img src="{{ asset('images/logo.png') }}" alt="Logo">
+```
+
+---
+
+## database/
+
+The `database` folder is used for database-related files.
+
+It contains:
+
+```text
+database/migrations/
+database/seeders/
+database/factories/
+```
+
+Migration files are used to create database tables.
+
+For this project, database is optional because the current contact form is frontend-only.
+
+---
+
+## config/
+
+The `config` folder contains Laravel configuration files.
+
+Examples:
+
+```text
+config/app.php
+config/database.php
+config/mail.php
+```
+
+Beginner developers normally do not need to edit this folder unless required.
+
+---
+
+## storage/
+
+The `storage` folder contains:
+
+* Logs
+* Cache files
+* Uploaded/generated files
+
+Error logs can be checked here:
+
+```text
+storage/logs/laravel.log
+```
+
+---
+
+## vendor/
+
+The `vendor` folder contains Laravel and Composer packages.
+
+Do not edit this folder manually.
+
+If this folder is missing, run:
+
+```bash
+composer install
+```
+
+---
+
+# 6. Important Laravel Files
+
+## .env
+
+The `.env` file contains environment settings.
+
+Examples:
+
+```env
+APP_NAME=Laravel
+APP_URL=http://localhost
+DB_CONNECTION=sqlite
+```
+
+This file is used for:
+
+* App name
+* App URL
+* Database connection
+* Mail settings
+* API keys
+
+Do not share production `.env` publicly.
+
+---
+
+## artisan
+
+`artisan` is the Laravel command-line tool.
+
+Common commands:
+
+```bash
+php artisan serve
+```
+
+Runs the Laravel project.
+
+```bash
+php artisan route:list
+```
+
+Shows all project routes.
+
+```bash
+php artisan optimize:clear
+```
+
+Clears cache.
+
+```bash
+php artisan make:controller ContactController
+```
+
+Creates a controller.
+
+```bash
+php artisan migrate
+```
+
+Runs database migrations.
+
+---
+
+## composer.json
+
+This file contains PHP package dependencies.
+
+To install dependencies:
+
+```bash
+composer install
+```
+
+---
+
+# 7. Custom Files Created for This Project
+
+## 1. Route File
+
+```text
+routes/web.php
+```
+
+This file contains routes for:
+
+```text
+/privacy-policy
+/terms-and-conditions
+/contact-us
+```
+
+---
+
+## 2. Main Layout File
+
+```text
+resources/views/layouts/app.blade.php
+```
+
+This file contains common website layout:
+
+* Header
+* Logo
+* Navigation menu
+* Footer
+* Common CSS/theme
+
+All pages use this same layout.
+
+---
+
+## 3. Privacy Policy Page
+
+```text
+resources/views/pages/privacy-policy.blade.php
+```
+
+This page contains privacy policy content.
+
+---
+
+## 4. Terms & Conditions Page
+
+```text
+resources/views/pages/terms-and-conditions.blade.php
+```
+
+This page contains terms and conditions content.
+
+---
+
+## 5. Contact Us Page
+
+```text
+resources/views/pages/contact-us.blade.php
+```
+
+This page contains:
+
+* Contact details
+* Enquiry form
+* Name field
+* Mobile number field
+* Email field
+* Course selection
+* Message field
+* Required consent checkbox
+
+---
+
+# 8. Laravel Page Flow
+
+When a user opens a URL:
+
+```text
+http://127.0.0.1:8000/contact-us
+```
+
+Laravel flow is:
+
+```text
+Browser URL
+↓
+public/index.php
+↓
+routes/web.php
+↓
+resources/views/pages/contact-us.blade.php
+↓
+Browser shows final page
+```
+
+---
+
+# 9. Blade Template Explanation
+
+Laravel uses Blade template files.
+
+Blade files end with:
+
+```text
+.blade.php
+```
+
+Example:
+
+```text
+contact-us.blade.php
+```
+
+Blade allows HTML and Laravel syntax together.
+
+Example:
+
+```blade
+{{ date('Y') }}
+```
+
+This prints the current year.
+
+Example:
+
+```blade
+{{ route('contact.us') }}
+```
+
+This prints the URL of the contact page.
+
+---
+
+# 10. Layout Concept
+
+Instead of writing header and footer again on every page, Laravel uses layout.
+
+Main layout file:
+
+```text
+resources/views/layouts/app.blade.php
+```
+
+Inside layout:
+
+```blade
+@yield('content')
+```
+
+This means page-specific content will appear at this place.
+
+Page file example:
+
+```blade
+@extends('layouts.app')
+
+@section('content')
+    Page content here
+@endsection
+```
+
+This means:
+
+* Use common layout
+* Add page content inside layout
+
+---
+
+# 11. RCS-Safe Consent Checkbox
+
+The Contact Us page includes a required consent checkbox.
+
+Consent text:
+
+```text
+I agree and authorise to call/ send SMS/ RCS / Promotional/ Informational messages/notifications. This will override the registry with DNC/NDNC *
+```
+
+Important points:
+
+* Checkbox is required.
+* Checkbox is not pre-selected.
+* User must manually select it before submitting.
+* This is useful for RCS/SMS/promotional communication compliance.
+* Privacy Policy and Terms pages are linked in the website.
+
+---
+
+# 12. Contact Form Status
+
+Current contact form is frontend-ready.
+
+Current form action:
+
+```blade
+<form action="#" method="POST">
+```
+
+This means the form is not connected to database, email, or CRM yet.
+
+Developer can later connect this form with:
+
+* Database
+* Email notification
+* CRM
+* Google Sheet
+* WhatsApp/RCS lead system
+
+For backend connection, developer needs to create:
+
+* ContactController
+* POST route
+* Database migration or email logic
+
+---
+
+# 13. Useful Commands for Developer
+
+Run project:
+
+```bash
+php artisan serve
+```
+
+Check routes:
+
+```bash
+php artisan route:list
+```
+
+Clear cache:
+
+```bash
+php artisan optimize:clear
+```
+
+Install dependencies:
+
+```bash
+composer install
+```
+
+Generate app key:
+
+```bash
+php artisan key:generate
+```
+
+Run migration:
+
+```bash
+php artisan migrate
+```
+
+---
+
+# 14. Handover Instructions
+
+When sending this project to another developer, send the full project folder.
+
+Before sending, these folders can be removed to reduce zip size:
+
+```text
+vendor
+node_modules
+```
+
+The developer can reinstall dependencies by running:
+
+```bash
+composer install
+```
+
+Then create `.env` file:
+
+For Windows:
+
+```bash
+copy .env.example .env
+```
+
+For Linux/Mac:
+
+```bash
+cp .env.example .env
+```
+
+Generate app key:
+
+```bash
+php artisan key:generate
+```
+
+Run project:
+
+```bash
+php artisan serve
+```
+
+Open in browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+# 15. Final Project Summary
+
+This Laravel project includes three static website pages:
+
+1. Privacy Policy
+2. Terms & Conditions
+3. Contact Us
+
+The project uses:
+
+* Laravel Blade views
+* Common layout file
+* Theme-based design
+* Contact form UI
+* RCS-safe consent checkbox
+* Simple route-based page loading
+
+The project is ready for frontend review and can be handed over to a backend developer for form submission integration.
